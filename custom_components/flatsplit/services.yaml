@@ -1,0 +1,64 @@
+add_expense:
+  fields:
+    title:
+      required: true
+      example: Groceries
+      selector:
+        text:
+    amount:
+      required: true
+      example: 42.50
+      selector:
+        number:
+          min: -100000
+          max: 100000
+          step: 0.01
+          mode: box
+    payer:
+      required: true
+      example: Alex
+      selector:
+        text:
+    members:
+      example: ["Alex", "Bo"]
+      selector:
+        text:
+          multiple: true
+    date:
+      selector:
+        date:
+    category:
+      selector:
+        text:
+    notes:
+      selector:
+        text:
+record_payment:
+  fields:
+    from:
+      required: true
+      example: Bo
+      selector:
+        text:
+    to:
+      required: true
+      example: Alex
+      selector:
+        text:
+    amount:
+      required: true
+      selector:
+        number:
+          min: 0.01
+          max: 100000
+          step: 0.01
+          mode: box
+    note:
+      selector:
+        text:
+    confirmed:
+      default: false
+      selector:
+        boolean:
+run_recurring:
+get_balances:

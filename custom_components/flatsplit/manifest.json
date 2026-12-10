@@ -1,0 +1,15 @@
+{
+  "domain": "flatsplit",
+  "name": "Flat Split",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["http", "frontend", "panel_custom", "websocket_api", "media_source"],
+  "after_dependencies": ["ai_task"],
+  "documentation": "https://github.com/your-github-user/flatsplit",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/your-github-user/flatsplit/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

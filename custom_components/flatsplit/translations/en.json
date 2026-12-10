@@ -1,0 +1,76 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Flat Split",
+        "description": "Share household costs between flatmates. You'll add flatmates in the Flat Split sidebar panel afterwards.",
+        "data": {
+          "currency": "Currency code",
+          "date_format": "Bank statement date format",
+          "ai_task_entity": "AI Task entity for reading receipts (optional)"
+        },
+        "data_description": {
+          "ai_task_entity": "Leave empty to use your default AI Task entity. Without any AI Task integration, enter receipt line items by hand."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Flat Split is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Flat Split options",
+        "data": {
+          "currency": "Currency code",
+          "date_format": "Bank statement date format",
+          "ai_task_entity": "AI Task entity for reading receipts (optional)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "date_format": {
+      "options": {
+        "auto": "Detect automatically",
+        "DMY": "Day/Month/Year",
+        "MDY": "Month/Day/Year"
+      }
+    }
+  },
+  "services": {
+    "add_expense": {
+      "name": "Add expense",
+      "description": "Add an expense split equally between flatmates.",
+      "fields": {
+        "title": {"name": "Title", "description": "What it was for."},
+        "amount": {"name": "Amount", "description": "Total amount paid."},
+        "payer": {"name": "Paid by", "description": "Name of the flatmate who paid."},
+        "members": {"name": "Split between", "description": "Flatmate names. Leave empty to split between everyone."},
+        "date": {"name": "Date", "description": "Defaults to today."},
+        "category": {"name": "Category", "description": "Optional category."},
+        "notes": {"name": "Notes", "description": "Optional notes."}
+      }
+    },
+    "record_payment": {
+      "name": "Record payment",
+      "description": "Record money paid from one flatmate to another.",
+      "fields": {
+        "from": {"name": "From", "description": "Flatmate who paid."},
+        "to": {"name": "To", "description": "Flatmate who received the money."},
+        "amount": {"name": "Amount", "description": "Amount paid."},
+        "note": {"name": "Note", "description": "Optional note."},
+        "confirmed": {"name": "Already confirmed", "description": "Mark the payment as received straight away."}
+      }
+    },
+    "run_recurring": {
+      "name": "Run recurring costs",
+      "description": "Create any recurring costs that have fallen due (this also runs daily at 00:05)."
+    },
+    "get_balances": {
+      "name": "Get balances",
+      "description": "Return everyone's balance and the suggested payments to settle up."
+    }
+  }
+}
